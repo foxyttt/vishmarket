@@ -50,7 +50,7 @@ services:
   orders-service:
     build:
       context: .
-      dockerfile: OrdersService/OrdersService.Host/Dockerfile
+      dockerfile: OrdersService/Dockerfile
     ports:
       - "5001:8080"
     environment:
@@ -71,7 +71,7 @@ services:
   payments-service:
     build:
       context: .
-      dockerfile: PaymentsService/PaymentsService.Host/Dockerfile
+      dockerfile: PaymentsService/Dockerfile
     ports:
       - "5002:8080"
     environment:
@@ -92,7 +92,7 @@ services:
   api-gateway:
     build:
       context: .
-      dockerfile: ApiGateway/ApiGateway.Host/Dockerfile
+      dockerfile: ApiGateway/Dockerfile
     ports:
       - "5000:8080"
     environment:
