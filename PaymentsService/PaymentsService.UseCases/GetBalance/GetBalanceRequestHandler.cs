@@ -1,5 +1,5 @@
 ﻿using PaymentsService.UseCases.Interfaces;
-using PaymentsService.UseCases.Exceptions;
+using PaymentsService.Models.Exceptions;
 
 namespace PaymentsService.UseCases.GetBalance;
 

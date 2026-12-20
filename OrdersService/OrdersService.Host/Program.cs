@@ -24,9 +24,15 @@ internal class Program
         builder.Services.ConfigureHttpJsonOptions(options =>
                 options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
+        builder.Services
+            .AddExceptionHandler<ExceptionHandler>()
+            .AddProblemDetails();
+
         builder.Services.AddOpenApi();
 
         var app = builder.Build();
+
+        app.UseExceptionHandler();
 
         await using (var scope = app.Services.CreateAsyncScope())
         {

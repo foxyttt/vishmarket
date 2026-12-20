@@ -1,4 +1,4 @@
-﻿namespace PaymentsService.UseCases.Exceptions;
+﻿namespace OrdersService.Models.Exceptions;
 
 public sealed class ConflictException : Exception
 {

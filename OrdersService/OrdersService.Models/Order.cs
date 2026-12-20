@@ -1,4 +1,6 @@
-﻿namespace OrdersService.Models;
+﻿using OrdersService.Models.Exceptions;
+
+namespace OrdersService.Models;
 
 public sealed class Order
 {
@@ -20,10 +22,10 @@ public sealed class Order
     public static Order Create(Guid userId, decimal amount)
     {
         if (userId == Guid.Empty)
-            throw new ArgumentException("User ID cannot be empty.", nameof(userId));
+            throw new ValidationException("User ID cannot be empty.");
 
         if (amount <= 0)
-            throw new ArgumentOutOfRangeException("Amount must be greater than zero.", nameof(amount));
+            throw new ValidationException("Amount must be greater than zero.");
 
         return new Order(Guid.NewGuid(), userId, amount, OrderStatus.Pending, DateTimeOffset.UtcNow);
     }

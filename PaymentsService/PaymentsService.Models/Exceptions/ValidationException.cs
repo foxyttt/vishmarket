@@ -1,4 +1,4 @@
-﻿namespace PaymentsService.UseCases.Exceptions;
+﻿namespace PaymentsService.Models.Exceptions;
 
 public sealed class ValidationException : Exception
 {

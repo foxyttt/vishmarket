@@ -1,5 +1,6 @@
 ﻿using OrdersService.Models;
 using OrdersService.UseCases.Interfaces;
+using OrdersService.Models.Exceptions;
 
 namespace OrdersService.UseCases.ProcessPaymentResult;
 
@@ -21,7 +22,7 @@ public sealed class ProcessPaymentResultRequestHandler : IProcessPaymentResultRe
         var order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken);
 
         if (order is null)
-            throw new InvalidOperationException($"Order with ID {request.OrderId} was not found.");
+            throw new NotFoundException($"Order with ID {request.OrderId} was not found.");
 
         switch (request.Status)
         {
@@ -34,7 +35,7 @@ public sealed class ProcessPaymentResultRequestHandler : IProcessPaymentResultRe
                 break;
 
             default:
-                throw new ArgumentOutOfRangeException(nameof(request.Status), "Unsupported payment status.");
+                throw new ConflictException("Unsupported payment status.");
         }
 
         await _orderRepository.UpdateAsync(order, cancellationToken);

@@ -1,4 +1,6 @@
-﻿namespace PaymentsService.Models;
+﻿using PaymentsService.Models.Exceptions;
+
+namespace PaymentsService.Models;
 
 public sealed class Account
 {
@@ -18,7 +20,7 @@ public sealed class Account
     public static Account Create(Guid userId)
     {
         if (userId == Guid.Empty)
-            throw new ArgumentException("UserId cannot be empty.", nameof(userId));
+            throw new ValidationException("UserId cannot be empty.");
 
         return new Account(Guid.NewGuid(), userId, 0m, DateTimeOffset.UtcNow);
     }
@@ -26,7 +28,7 @@ public sealed class Account
     public void Deposit(decimal amount)
     {
         if (amount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be greater than zero.");
+            throw new ValidationException("Amount must be greater than zero.");
 
         Balance += amount;
     }
@@ -34,7 +36,7 @@ public sealed class Account
     public bool TryDebit(decimal amount)
     {
         if (amount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(amount), "Amount must be greater than zero.");
+            throw new ValidationException("Amount must be greater than zero.");
 
         if (Balance < amount)
             return false;
