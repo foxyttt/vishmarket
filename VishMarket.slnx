@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/ApiGateway/">
+    <Project Path="ApiGateway/ApiGateway.Host/ApiGateway.Host.csproj" Id="23484b9d-bfc2-481e-8081-ce08bd029930" />
+    <Project Path="ApiGateway/ApiGateway.Infrastructure/ApiGateway.Infrastructure.csproj" Id="f6e25e1a-bd02-4afb-b1ca-e5a54d5fab75" />
+    <Project Path="ApiGateway/ApiGateway.Presentation/ApiGateway.Presentation.csproj" Id="5ef4a51f-75ab-451a-853a-65cffdb68cfa" />
+    <Project Path="ApiGateway/ApiGateway.UseCases/ApiGateway.UseCases.csproj" Id="9962dc74-9996-4d1a-80c0-319148249493" />
+  </Folder>
+  <Folder Name="/OrdersService/">
+    <Project Path="OrdersService/OrdersService.Host/OrdersService.Host.csproj" />
+    <Project Path="OrdersService/OrdersService.Infrastructure/OrdersService.Infrastructure.csproj" />
+    <Project Path="OrdersService/OrdersService.Models/OrdersService.Models.csproj" />
+    <Project Path="OrdersService/OrdersService.Presentation/OrdersService.Presentation.csproj" />
+    <Project Path="OrdersService/OrdersService.UseCases/OrdersService.UseCases.csproj" />
+  </Folder>
+  <Folder Name="/PaymentsService/">
+    <Project Path="PaymentsService/PaymentsService.Host/PaymentsService.Host.csproj" />
+    <Project Path="PaymentsService/PaymentsService.Infrastructure/PaymentsService.Infrastructure.csproj" />
+    <Project Path="PaymentsService/PaymentsService.Models/PaymentsService.Models.csproj" />
+    <Project Path="PaymentsService/PaymentsService.Presentation/PaymentsService.Presentation.csproj" />
+    <Project Path="PaymentsService/PaymentsService.UseCases/PaymentsService.UseCases.csproj" />
+  </Folder>
+  <Folder Name="/Элементы решения/">
+    <File Path="docker-compose.yaml" />
+  </Folder>
+</Solution>
