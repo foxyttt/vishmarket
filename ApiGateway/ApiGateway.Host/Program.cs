@@ -14,9 +14,15 @@ internal class Program
             .AddUseCases()
             .AddInfrastructure(builder.Configuration);
 
+        builder.Services
+            .AddExceptionHandler<ExceptionHandler>()
+            .AddProblemDetails();
+
         builder.Services.AddOpenApi();
 
         var app = builder.Build();
+
+        app.UseExceptionHandler();
 
         app.MapOpenApi();
 
