@@ -20,6 +20,8 @@
     <Project Path="PaymentsService/PaymentsService.UseCases/PaymentsService.UseCases.csproj" />
   </Folder>
   <Folder Name="/Элементы решения/">
+    <File Path=".dockerignore" />
+    <File Path=".gitignore" />
     <File Path="docker-compose.yaml" />
   </Folder>
 </Solution>
