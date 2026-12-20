@@ -4,6 +4,7 @@ using OrdersService.Infrastructure.Messaging.RabbitMq;
 using OrdersService.Infrastructure.Persistence;
 using OrdersService.Presentation.Endpoints;
 using OrdersService.UseCases;
+using System.Text.Json.Serialization;
 
 namespace OrdersService.Host;
 
@@ -19,6 +20,9 @@ internal class Program
                 ?? throw new InvalidOperationException("OrdersDb connection string is not configured."));
 
         builder.Services.Configure<RabbitMqOptions>(builder.Configuration.GetSection(RabbitMqOptions.SectionName));
+
+        builder.Services.ConfigureHttpJsonOptions(options =>
+                options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
         builder.Services.AddOpenApi();
 
