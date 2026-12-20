@@ -1,5 +1,4 @@
-﻿
-using PaymentsService.UseCases.CreateAccount;
+﻿using PaymentsService.UseCases.CreateAccount;
 using PaymentsService.UseCases.Deposit;
 using PaymentsService.UseCases.GetBalance;
 using Microsoft.AspNetCore.Builder;

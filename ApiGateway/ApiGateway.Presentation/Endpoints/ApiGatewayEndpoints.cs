@@ -15,7 +15,6 @@ public static class ApiGatewayEndpoints
     public static WebApplication MapApiGatewayEndpoints(this WebApplication app)
     {
         app.MapGroup("/api")
-            .WithTags("API Gateway")
             .MapOrdersEndpoints()
             .MapPaymentsEndpoints();
 
@@ -24,18 +23,46 @@ public static class ApiGatewayEndpoints
 
     private static RouteGroupBuilder MapOrdersEndpoints(this RouteGroupBuilder group)
     {
-        group.MapPost("/orders", CreateOrder);
-        group.MapGet("/orders/{userId:guid}", GetOrders);
-        group.MapGet("/orders/{orderId:guid}/status", GetOrderStatus);
+        group.MapPost("/orders", CreateOrder)
+            .WithName("CreateOrder")
+            .WithTags("Orders")
+            .WithSummary("Create order")
+            .WithDescription("Create a new order and initiate its payment");
+
+        group.MapGet("/orders/{userId:guid}", GetOrders)
+            .WithName("GetOrders")
+            .WithTags("Orders")
+            .WithSummary("Get user orders")
+            .WithDescription("Get all orders belonging to a user");
+
+        group.MapGet("/orders/{orderId:guid}/status", GetOrderStatus)
+            .WithName("GetOrderStatus")
+            .WithTags("Orders")
+            .WithSummary("Get order status")
+            .WithDescription("Get the current status of an order");
 
         return group;
     }
 
     private static RouteGroupBuilder MapPaymentsEndpoints(this RouteGroupBuilder group)
     {
-        group.MapPost("/payments/accounts", CreateAccount);
-        group.MapPost("/payments/accounts/{userId:guid}/deposit", Deposit);
-        group.MapGet("/payments/accounts/{userId:guid}/balance", GetBalance);
+        group.MapPost("/payments/accounts", CreateAccount)
+            .WithName("CreateAccount")
+            .WithTags("Payments")
+            .WithSummary("Create account")
+            .WithDescription("Create a payment account for a user");
+
+        group.MapPost("/payments/accounts/{userId:guid}/deposit", Deposit)
+            .WithName("Deposit")
+            .WithTags("Payments")
+            .WithSummary("Deposit funds")
+            .WithDescription("Add funds to a user's payment account");
+
+        group.MapGet("/payments/accounts/{userId:guid}/balance", GetBalance)
+            .WithName("GetBalance")
+            .WithTags("Payments")
+            .WithSummary("Get account balance")
+            .WithDescription("Get the current balance of a user's payment account");
 
         return group;
     }
