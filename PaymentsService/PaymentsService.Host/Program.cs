@@ -20,9 +20,15 @@ internal class Program
 
         builder.Services.Configure<RabbitMqOptions>(builder.Configuration.GetSection(RabbitMqOptions.SectionName));
 
+        builder.Services
+            .AddExceptionHandler<ExceptionHandler>()
+            .AddProblemDetails();
+
         builder.Services.AddOpenApi();
 
         var app = builder.Build();
+
+        app.UseExceptionHandler();
 
         await using (var scope = app.Services.CreateAsyncScope())
         {

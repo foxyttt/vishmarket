@@ -1,4 +1,5 @@
 ﻿using PaymentsService.UseCases.Interfaces;
+using PaymentsService.UseCases.Exceptions;
 
 namespace PaymentsService.UseCases.GetBalance;
 
@@ -18,12 +19,12 @@ public sealed class GetBalanceRequestHandler : IGetBalanceRequestHandler
         ArgumentNullException.ThrowIfNull(request);
 
         if (request.UserId == Guid.Empty)
-            throw new ArgumentException("User ID cannot be empty.", nameof(request.UserId));
+            throw new ValidationException("User ID cannot be empty.");
 
         var account = await _accountRepository.GetByUserIdAsync(request.UserId, cancellationToken);
 
         if (account is null)
-            throw new InvalidOperationException("Account not found.");
+            throw new NotFoundException("Account not found.");
 
         return GetBalanceMapper.ToResponse(account.Id, account.Balance);
     }
